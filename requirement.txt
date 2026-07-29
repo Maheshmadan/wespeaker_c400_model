@@ -1,0 +1,4 @@
+torch
+torchaudio
+speechbrain
+huggingface_hub

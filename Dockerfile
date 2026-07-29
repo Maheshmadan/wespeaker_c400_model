@@ -1,0 +1,1 @@
+RUN /home/mpalash/python311/bin/python3.11 -m venv /app/venv

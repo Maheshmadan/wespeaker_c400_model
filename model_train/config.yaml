@@ -1,0 +1,73 @@
+# Set num_classes to null to detect speakers from the extracted data tree.
+architecture: wespeaker_glob_c400
+
+data_path: /home/mpalash/Palaash_project/data/voxceleb2
+checkpoint_dir: /home/mpalash/Palaash_project/model_train/checkpoints_wespeaker_c400
+venv_path: /home/mpalash/Palaash_project/venv311
+device: cuda:0
+num_classes: null
+speaker_label_map_path: /home/mpalash/Palaash_project/model_train/manifests/voxceleb2_speaker_to_label.json
+data_manifest_path: /home/mpalash/Palaash_project/model_train/manifests/voxceleb2_manifest.json
+minimum_free_gb: 150
+feature_cache_dir: /home/mpalash/Palaash_project/model_train/feature_cache
+cache_on_load: false
+# Fast path while cache is still filling: train on cached fbank only, SpecAug for aug (no MUSAN decode).
+train_cached_only: true
+split_manifest_path: /home/mpalash/Palaash_project/model_train/manifests/train_val_split.json
+preload_val_features: true
+# Keep precompute low when sharing a node/disk with anything else.
+precompute_workers: 12
+
+# WeSpeaker ECAPA_TDNN_GLOB_c1024 layout at channels=400
+channels: 400
+embedding_dim: 192
+attention_channels: 128
+res2net_scale: 8
+global_context_att: true
+
+batch_size: 128
+num_epochs: 150
+# 40 workers + precompute saturates the node; 8 is enough for cached .pt reads.
+num_workers: 8
+prefetch_factor: 4
+# When running training + precompute together (start-with-precompute):
+parallel_train_workers: 8
+parallel_precompute_workers: 8
+chunk_seconds: 2.0
+num_frames: 200
+sample_rate: 16000
+validation_fraction: 0.02
+seed: 42
+
+# WeSpeaker-style augmentation
+augment: true
+aug_prob: 0.5
+speed_perturb: true
+fbank_dither: 1.0
+# When fbank is cached: use fast SpecAugment on cache; only this fraction re-decodes for MUSAN/RIR.
+use_spec_augment_on_cache: true
+waveform_aug_when_cached_prob: 0
+musan_path: /home/mpalash/Palaash_project/data/musan
+rir_path: /home/mpalash/Palaash_project/data/RIRS_NOISES
+
+momentum: 0.9
+nesterov: true
+weight_decay: 0.0001
+peak_lr: 0.1
+final_lr: 0.00005
+warmup_epochs: 6
+
+margin_initial: 0.0
+margin_final: 0.2
+margin_increase_start_epoch: 20
+margin_fix_start_epoch: 40
+
+# Avoid CUDA sync every step once training is healthy.
+log_every_steps: 50
+save_every_steps: 500
+
+# Stop if validation metric stops improving (saves checkpoint_best.pt).
+early_stopping: true
+early_stopping_metric: val_acc
+early_stopping_patience: 10
+early_stopping_min_epochs: 25

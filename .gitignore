@@ -1,0 +1,61 @@
+# Datasets
+data/
+
+# Virtual environments
+venv*/
+.venv/
+env/
+ENV/
+enter/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Model weights & checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.safetensors
+checkpoint*/
+checkpoints*/
+pretrained/
+feature_cache/
+
+# Logs & runtime output
+*.log
+logs/
+nohup.out
+
+# Caches
+.cache/
+*.cache
+
+# Installers & large binaries
+Miniconda3*.sh
+*.tar.gz
+*.zip
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment secrets
+.env
+.env.*

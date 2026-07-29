@@ -1,0 +1,30 @@
+{
+  "audio_file_count": 1092009,
+  "data_root": "/home/mpalash/Palaash_project/data/voxceleb2",
+  "extensions": {
+    ".m4a": 1092009
+  },
+  "format": "voxceleb2-training-manifest-v1",
+  "samples": [
+    {
+      "num_channels": 1,
+      "num_frames": 148,
+      "path": "aac/id00012/21Uxsk56VDQ/00001.m4a",
+      "sample_rate": 16000
+    },
+    {
+      "num_channels": 1,
+      "num_frames": 240,
+      "path": "aac/id00012/21Uxsk56VDQ/00002.m4a",
+      "sample_rate": 16000
+    },
+    {
+      "num_channels": 1,
+      "num_frames": 157,
+      "path": "aac/id00012/21Uxsk56VDQ/00003.m4a",
+      "sample_rate": 16000
+    }
+  ],
+  "speaker_count": 5994,
+  "speaker_label_map": "/home/mpalash/Palaash_project/model_train/manifests/voxceleb2_speaker_to_label.json"
+}
